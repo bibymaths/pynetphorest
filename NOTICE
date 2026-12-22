@@ -1,0 +1,28 @@
+pynetphorest builds on earlier work:
+
+- NetPhorest, the atlas of kinase and phospho-binding-domain motif models:
+  Miller ML, Jensen LJ, Diella F, et al. (2008) Linear motif atlas for
+  phosphorylation-dependent signaling. Science Signaling 1(35):ra2.
+  DOI: 10.1126/scisignal.1159433
+
+- NetworKIN 3.0 / KinomeXplorer, whose distribution shipped the NetPhorest
+  human 2.1 C code:
+  Horn H, Schoof EM, Kim J, Robin X, et al. (2014) KinomeXplorer: an integrated
+  platform for kinome biology studies. Nature Methods 11(6):603-604.
+  DOI: 10.1038/nmeth.2968
+
+- Gary M. Wilson's edited NetworKIN 3.0 release (2018), the starting point of
+  this repository: https://github.com/gwilson9/NetworKINImplementation
+
+The model atlas in this package (src/pynetphorest/models/) was converted from
+the NetPhorest 2.1 C headers (nn_data.h, pssm_data.h, insr_data.h) of that
+distribution. The copies of the original distributions in this repository's
+history contain no licence statement. The BSD-3-Clause licence in LICENSE
+covers the code written for this repository; material derived from NetPhorest
+and NetworKIN 3.0 keeps whatever terms its original authors set. If you need to
+use it commercially, seek permission from them. Cite the papers above when you
+use results from this package.
+
+This repository is retired. Its successors are ptmlink
+(https://github.com/bibymaths/ptmlink) and ptmweave
+(https://github.com/bibymaths/ptmweave).

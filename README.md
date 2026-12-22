@@ -7,6 +7,18 @@
 [![License: BSD-3-Clause](https://img.shields.io/badge/License-BSD--3--Clause-blue.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue) 
 [![DOI](https://zenodo.org/badge/1093852039.svg)](https://zenodo.org/badge/latestdoi/1093852039)
+
+> [!IMPORTANT]
+> **Retired (December 2026).** pynetphorest is no longer maintained. Its NetPhorest models (2008) have been
+> superseded by the [Kinase Library](https://github.com/TheKinaseLibrary/kinase-library)'s measured specificity
+> matrices. Use instead:
+> - **[ptmlink](https://github.com/bibymaths/ptmlink)** for kinase–site motif scores (Kinase Library, Rust core with
+>   Python bindings), network context and calibrated enzyme–site probabilities;
+> - **[ptmweave](https://github.com/bibymaths/ptmweave)** for kinase, PTM and TF networks, including the PTMcode2
+>   associations that pynetphorest's crosstalk models used.
+>
+> Earlier versions stay installable from PyPI and citable through the Zenodo DOI above. It is part of the history of the [PhosKinTime](https://github.com/bibymaths/phoskintime) ecosystem, whose current tools are [ptmweave](https://github.com/bibymaths/ptmweave), [ptmlink](https://github.com/bibymaths/ptmlink), [ptmcurve](https://github.com/bibymaths/ptmcurve), [chronosptm](https://github.com/bibymaths/chronosptm), [KinOpt](https://github.com/bibymaths/KinOpt), [TFOpt](https://github.com/bibymaths/TFOpt), [phoskintime-ude](https://github.com/bibymaths/phoskintime-ude), [phoskintime-models](https://github.com/bibymaths/phoskintime-models) and [phoskintime-vis](https://github.com/BioVisForge/phoskintime-vis).
+
 ---  
 
 <p align="center">
@@ -491,12 +503,23 @@ This project is licensed under the BSD-3-Clause License - see the [LICENSE](LICE
 
 --- 
 
-## Acknowledgements
+## History and credits
 
-We thank the original authors of NetPhorest and PTMcode2 for their foundational work and datasets that made this project
-possible.
-We also acknowledge the open-source community for tools and libraries that facilitated this implementation.
-Nevertheless, all code and implementations in this repository are original and developed independently.
+pynetphorest grew out of other people's work, and its git history keeps it:
+
+1. **NetPhorest** (2008), the atlas of kinase and phospho-binding-domain motif models, by Martin L. Miller, Lars Juhl
+   Jensen, Rune Linding and co-authors: Miller ML, Jensen LJ, Diella F, et al. (2008) Linear motif atlas for phosphorylation-dependent signaling. *Science Signaling* 1(35):ra2. [doi:10.1126/scisignal.1159433](https://doi.org/10.1126/scisignal.1159433)
+2. **NetworKIN 3.0** (2013, part of KinomeXplorer), which shipped the NetPhorest human 2.1 C code: Horn H, Schoof EM, Kim J, Robin X, et al. (2014) KinomeXplorer: an integrated platform for kinome biology studies. *Nature Methods* 11(6):603–604. [doi:10.1038/nmeth.2968](https://doi.org/10.1038/nmeth.2968)
+3. **Gary M. Wilson** ([GitHub](https://github.com/gwilson9) · [NetworKINImplementation](https://github.com/gwilson9/NetworKINImplementation) · [LinkedIn](https://www.linkedin.com/in/garymwilson/) · [Google Scholar](https://scholar.google.com/citations?user=pJeWvH4AAAAJ&hl=en)), 2018: his edited NetworKIN 3.0 release, which carries the NetPhorest 2.1 C code,
+   for human and mouse phosphopeptide data. This repository starts from it: its first eight commits (October 2018)
+   are his.
+4. **Abhinav Mishra** ([GitHub](https://github.com/bibymaths)), 2025–2026: modernised it into a Python package. The model atlas was built by parsing the
+   NetPhorest 2.1 C headers (`nn_data.h`, `pssm_data.h`, `insr_data.h`) into JSON/SQLite; the scoring engine, the
+   PTM crosstalk models, the CLI and the workflows were added, before moving to his own tools
+   ([ptmlink](https://github.com/bibymaths/ptmlink), [ptmweave](https://github.com/bibymaths/ptmweave)).
+
+Thanks also to the authors of [PTMcode v2](https://doi.org/10.1093/nar/gku1081) for the associations used by the
+crosstalk models. See [NOTICE](NOTICE) for the terms of the material derived from the original distributions.
 
 --- 
 
